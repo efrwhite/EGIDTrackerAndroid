@@ -640,4 +640,11 @@
     <string name="picker_from">Show results from</string>
     <string name="picker_to">Show results up to</string>
     <string name="picker_birth_date">Birth date</string>
+    <string name="edu_egids">EGIDs</string>
+    <string name="edu_eoe">EoE</string>
+    <string name="edu_treatment_options">Treatment options for EoE</string>
+    <string name="edu_more_info_intro">These organizations offer trusted information and support for families living with EGIDs and EoE.</string>
+    <string name="edu_visit_website">Visit website</string>
+    <string name="edu_your_resources">Your resources</string>
+    <string name="edu_open_your_resources">Open your resources</string>
 </resources>

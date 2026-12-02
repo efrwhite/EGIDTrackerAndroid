@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One resource on the More Info page: name, what it is, and a button to open it -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp"
+    android:background="@drawable/education_card"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/resourceName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:fontFamily="@font/lato_bold"
+        android:textColor="@color/lightBackground"
+        android:textSize="22sp"
+        tools:text="NASPGHAN" />
+
+    <TextView
+        android:id="@+id/resourceDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:fontFamily="@font/lato_regular"
+        android:lineSpacingMultiplier="1.3"
+        android:textColor="@color/lightBackground"
+        android:textSize="18sp"
+        tools:text="North American Society for Pediatric Gastroenterology, Hepatology, &amp; Nutrition" />
+
+    <Button
+        android:id="@+id/resourceButton"
+        style="@style/Widget.EGIDTracker.AccentButton"
+        android:layout_width="match_parent"
+        android:layout_marginTop="16dp"
+        tools:text="Visit website" />
+</LinearLayout>

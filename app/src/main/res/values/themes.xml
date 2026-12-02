@@ -364,4 +364,45 @@
         <item name="cornerRadius">14dp</item>
         <item name="android:checkable">true</item>
     </style>
+
+    <!-- Education reading pages (EducationPageActivity): ivory text on the purple background, sized
+         and spaced for easy reading. Accent colors are kept to buttons and decoration, not text. -->
+    <style name="Widget.EGIDTracker.EducationTitle" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/lato_bold</item>
+        <item name="android:textColor">@color/lightBackground</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:lineSpacingMultiplier">1.1</item>
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+
+    <style name="Widget.EGIDTracker.EducationHeading" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">28dp</item>
+        <item name="android:fontFamily">@font/lato_bold</item>
+        <item name="android:textColor">@color/lightBackground</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+
+    <style name="Widget.EGIDTracker.EducationBody" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:fontFamily">@font/lato_regular</item>
+        <item name="android:textColor">@color/lightBackground</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:lineSpacingMultiplier">1.35</item>
+        <item name="android:textIsSelectable">true</item>
+    </style>
+
+    <style name="Widget.EGIDTracker.EducationCaption" parent="Widget.EGIDTracker.EducationBody">
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:fontFamily">@font/lato_bold</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textIsSelectable">false</item>
+    </style>
 </resources>
