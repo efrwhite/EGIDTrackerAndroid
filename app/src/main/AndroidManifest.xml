@@ -119,15 +119,20 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.EGIDTracker.Page"/>
         <activity android:name=".Diet1Activity"
-            android:screenOrientation="portrait"/>
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.EGIDTracker.Page" />
         <activity android:name=".Diet2Activity"
-            android:screenOrientation="portrait"/>
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.EGIDTracker.Page" />
         <activity android:name=".Diet4Activity"
-            android:screenOrientation="portrait"/>
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.EGIDTracker.Page" />
         <activity android:name=".Diet6Activity"
-            android:screenOrientation="portrait"/>
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.EGIDTracker.Page" />
         <activity android:name=".DietNoneActivity"
-            android:screenOrientation="portrait"/>
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.EGIDTracker.Page" />
         <activity android:name=".ResultsActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.EGIDTracker.Page"/>
@@ -151,12 +156,14 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.EGIDTracker.Page"
             android:windowSoftInputMode="adjustPan"/>
-        <activity android:name="CustomResourcesActivity"
+        <activity android:name=".CustomResourcesActivity"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize"/>
-        <activity android:name="AddCustomResourceActivity"
+            android:theme="@style/Theme.EGIDTracker.Page"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".AddCustomResourceActivity"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize"/>
+            android:theme="@style/Theme.EGIDTracker.Page"
+            android:windowSoftInputMode="adjustResize" />
 
 
     </application>

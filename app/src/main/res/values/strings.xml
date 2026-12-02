@@ -126,13 +126,12 @@
 
 
     <!-- Strings for Diets -->
-    <string name="foodstoavoid">Foods to Avoid</string>
     <string name="dairy">Dairy</string>
     <string name="gluten">Gluten</string>
     <string name="egg">Egg</string>
     <string name="soy">Soy</string>
-    <string name="peanutTreenut">Peanut and Treenut</string>
-    <string name="fishShellfish">Fish and Shellfish</string>
+    <string name="peanutTreenut">Peanut &amp; tree nut</string>
+    <string name="fishShellfish">Fish &amp; shellfish</string>
     <string name="bakedGoods">Baked goods</string>
     <string name="butter">Butter</string>
     <string name="buttermilk">Buttermilk</string>
@@ -397,10 +396,6 @@
     <string name="clearedAllergens">Cleared Allergens</string>
     <string name="clearedAllergen">Allergen Cleared</string>
     <string name="igEAllergen">IgE Allergen</string>
-    <string name="diet1String">Diet 1:\nDairy-Free Diet</string>
-    <string name="diet2String">Diet 2:\nDairy &amp; Gluten-Free Diet</string>
-    <string name="diet4String">Diet 4:\nDairy, Gluten, &amp; Egg-Free Diet</string>
-    <string name="diet6String">Diet 6:\nDairy, Gluten, Egg, &amp; Soy-Free Diet</string>
     <string name="editMed">Edit Medication</string>
     <string name="diagnosedDate">Date of Diagnosis</string>
     <string name="procedureDate">Procedure Date</string>
@@ -413,7 +408,6 @@
     <string name="colon">Colon</string>
     <string name="stomach">Stomach</string>
     <string name="duodenum">Duodenum</string>
-    <string name="diet_none">No Current Diet Restrictions</string>
     <string name="delete_account">Delete Account</string>
     <string name="enter_username">Enter your Username</string>
     <string name="enter_password">Enter your password</string>
@@ -647,4 +641,44 @@
     <string name="edu_visit_website">Visit website</string>
     <string name="edu_your_resources">Your resources</string>
     <string name="edu_open_your_resources">Open your resources</string>
+    <string name="diet_title">Diet</string>
+    <string name="diet_name_1">Diet 1: dairy-free</string>
+    <string name="diet_name_2">Diet 2: dairy and gluten-free</string>
+    <string name="diet_name_4">Diet 4: dairy, gluten, egg and soy-free</string>
+    <string name="diet_name_6">Diet 6: dairy, gluten, egg, soy, nut and seafood-free</string>
+    <string name="diet_name_none">No diet restrictions</string>
+    <plurals name="diet_description">
+        <item quantity="one">%1$s avoids %2$d food group. Tap it to see its foods, or search below.</item>
+        <item quantity="other">%1$s avoids %2$d food groups. Tap a group to see its foods, or search below.</item>
+    </plurals>
+    <string name="diet_none_description">%1$s isn\'t on an elimination diet. If their doctor starts one, set it in their profile and the foods to avoid will show here.</string>
+    <string name="your_child">Your child</string>
+    <string name="foods_to_avoid">Foods to avoid</string>
+    <string name="diet_search_hint">Search a food, e.g. butter</string>
+    <plurals name="food_count">
+        <item quantity="one">%d food</item>
+        <item quantity="other">%d foods</item>
+    </plurals>
+    <string name="diet_found_in">Avoid: found in %1$s</string>
+    <string name="diet_not_found">Not on this diet\'s list. Check ingredient labels, and ask your doctor if unsure.</string>
+    <string name="diet_set_in_profile">Set a diet in the profile</string>
+    <string name="diet_view_allergens">View allergens</string>
+    <string name="show_foods">Show foods</string>
+    <string name="hide_foods">Hide foods</string>
+    <string name="your_resources_title">Your resources</string>
+    <string name="saved_links">Saved links</string>
+    <string name="resources_hint">Websites you want to keep handy. Tap one to open it.</string>
+    <string name="no_resources">Links you save will show here.</string>
+    <string name="add_resource">Add link</string>
+    <string name="add_resource_title">Add link</string>
+    <string name="edit_resource_title">Edit link</string>
+    <string name="resource_name">Name</string>
+    <string name="resource_name_hint">e.g. Our allergist</string>
+    <string name="resource_url">Website address</string>
+    <string name="resource_url_hint">e.g. apfed.org</string>
+    <string name="resource_notes_hint">Optional</string>
+    <string name="save_resource">Save link</string>
+    <string name="delete_resource">Delete link</string>
+    <string name="delete_resource_title">Delete %1$s?</string>
+    <string name="error_invalid_url">Enter a website address, like apfed.org</string>
 </resources>
