@@ -622,4 +622,22 @@
     <string name="choose_section">Choose what to chart</string>
     <string name="section_eoe_detail">Esophagus: upper, middle and lower</string>
     <string name="section_colon_detail">Right, middle and left colon</string>
+    <string name="today">Today</string>
+    <string name="month">Month</string>
+    <string name="day">Day</string>
+    <string name="year">Year</string>
+    <string name="done">Done</string>
+    <string name="choose_a_date">Choose a date</string>
+    <string name="picker_exposure_date">Day of the exposure</string>
+    <string name="picker_diagnosis_date">Diagnosis date</string>
+    <string name="picker_cleared_date">Date cleared</string>
+    <string name="picker_food_date">Day eaten</string>
+    <string name="picker_show_day">Show food for</string>
+    <string name="picker_start_date">Start date</string>
+    <string name="picker_end_date">End date</string>
+    <string name="picker_endoscopy_date">Day of the endoscopy</string>
+    <string name="picker_quiz_date">Day of the quiz</string>
+    <string name="picker_from">Show results from</string>
+    <string name="picker_to">Show results up to</string>
+    <string name="picker_birth_date">Birth date</string>
 </resources>

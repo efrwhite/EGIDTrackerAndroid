@@ -38,7 +38,7 @@ class AddFoodActivity : AppCompatActivity() {
         notesField = findViewById(R.id.notesField)
         saveButton = findViewById(R.id.saveButton)
 
-        dateField = DateField(this, findViewById(R.id.dateLayout), FoodTrackerActivity.FOOD_DATE_PATTERN)
+        dateField = DateField(this, findViewById(R.id.dateLayout), FoodTrackerActivity.FOOD_DATE_PATTERN, title = getString(R.string.picker_food_date))
         val selectedDate = intent.getStringExtra("selectedDate")
         if (selectedDate.isNullOrBlank()) dateField.date = Date() else dateField.stored = selectedDate
 
