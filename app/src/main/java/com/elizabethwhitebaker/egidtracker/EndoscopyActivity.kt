@@ -43,7 +43,7 @@ class EndoscopyActivity : AppCompatActivity() {
         }
         if (requireSelectedChild() == null) return // needs a child; offers to add one
 
-        dateField = DateField(this, findViewById(R.id.dateLayout))
+        dateField = DateField(this, findViewById(R.id.dateLayout), title = getString(R.string.picker_endoscopy_date))
         notes = findViewById(R.id.notesField)
         saveButton = findViewById(R.id.saveButton)
 

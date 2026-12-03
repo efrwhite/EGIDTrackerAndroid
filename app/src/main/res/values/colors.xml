@@ -53,4 +53,5 @@
     <!-- Accent / Call to Action -->
     <color name="accent">#FF9E3E</color>             <!-- Warm orange for emphasis -->
     <color name="onAccent">#1E1E1E</color>
+    <color name="chipLavender">#EFE7F8</color>     <!-- Food chips on the diet screen -->
 </resources>

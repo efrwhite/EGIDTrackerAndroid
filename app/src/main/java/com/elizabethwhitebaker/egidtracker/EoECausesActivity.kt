@@ -1,10 +1,13 @@
 package com.elizabethwhitebaker.egidtracker
 
-import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
-class EoECausesActivity : AppCompatActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_eoe_causes)
+/** Education: what causes EGIDs and EoE. */
+class EoECausesActivity : EducationPageActivity() {
+    override val pageTitle = R.string.causesEoE
+
+    override fun buildContent() {
+        heading(R.string.edu_egids)
+        paragraph(R.string.EoECauses2)
+        heading(R.string.edu_eoe)
+        paragraph(R.string.EoECauses)
     }
 }

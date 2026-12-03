@@ -62,8 +62,8 @@ class AddAllergiesActivity : AppCompatActivity() {
         severity = findViewById(R.id.severityInput)
         notes = findViewById(R.id.allergyNotesField)
         saveButton = findViewById(R.id.saveButton)
-        diagnosisDate = DateField(this, findViewById(R.id.diagnosisDateLayout), ALLERGEN_DATE_PATTERN)
-        clearedDate = DateField(this, findViewById(R.id.clearedDateLayout), ALLERGEN_DATE_PATTERN)
+        diagnosisDate = DateField(this, findViewById(R.id.diagnosisDateLayout), ALLERGEN_DATE_PATTERN, title = getString(R.string.picker_diagnosis_date))
+        clearedDate = DateField(this, findViewById(R.id.clearedDateLayout), ALLERGEN_DATE_PATTERN, title = getString(R.string.picker_cleared_date))
 
         severity.setAdapter(ArrayAdapter(this, android.R.layout.simple_list_item_1,
             resources.getStringArray(R.array.severity_options)))

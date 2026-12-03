@@ -43,8 +43,8 @@ class ResultsActivity : AppCompatActivity() {
             return
         }
 
-        startDate = DateField(this, findViewById(R.id.startDateLayout))
-        endDate = DateField(this, findViewById(R.id.endDateLayout))
+        startDate = DateField(this, findViewById(R.id.startDateLayout), title = getString(R.string.picker_from))
+        endDate = DateField(this, findViewById(R.id.endDateLayout), title = getString(R.string.picker_to))
         startDate.onPicked = { attachResultsListener(childId) }
         endDate.onPicked = { attachResultsListener(childId) }
 

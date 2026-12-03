@@ -1,10 +1,13 @@
 package com.elizabethwhitebaker.egidtracker
 
-import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
-class WhoIsAffectedActivity : AppCompatActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_who_is_affected)
+/** Education: who EGIDs and EoE affect. */
+class WhoIsAffectedActivity : EducationPageActivity() {
+    override val pageTitle = R.string.affectedEoE
+
+    override fun buildContent() {
+        heading(R.string.edu_egids)
+        paragraph(R.string.affectedEoE2)
+        heading(R.string.edu_eoe)
+        paragraph(R.string.affectedByEoE)
     }
 }
