@@ -15,6 +15,7 @@ import com.google.android.material.button.MaterialButton
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
+import java.util.Date
 
 /**
  * Quality-of-life questionnaire: 31 questions in 7 sections, each answered 0 (never a
@@ -50,7 +51,8 @@ class QoLActivity : AppCompatActivity() {
         setupPageHeader(R.string.qol_title, R.string.results) { openResults() }
         if (requireSelectedChild() == null) return // needs a child; offers to add one
 
-        dateField = DateField(this, findViewById(R.id.dateLayout))
+        dateField = DateField(this, findViewById(R.id.dateLayout), title = getString(R.string.picker_quiz_date))
+        dateField.date = Date() // usually filled in on the day
         saveButton = findViewById(R.id.saveButton)
         buildQuestions(findViewById(R.id.questions))
         saveButton.setOnClickListener { saveScores() }

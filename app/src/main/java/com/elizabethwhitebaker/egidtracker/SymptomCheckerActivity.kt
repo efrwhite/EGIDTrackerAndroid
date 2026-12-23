@@ -16,6 +16,7 @@ import com.google.android.material.switchmaterial.SwitchMaterial
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
+import java.util.Date
 
 /**
  * Symptom questionnaire: 20 questions rated 0 (none) to 4 (worst), then 12 yes/no symptoms.
@@ -57,7 +58,8 @@ class SymptomCheckerActivity : AppCompatActivity() {
         setupPageHeader(R.string.symptomScoreChecker, R.string.results) { openResults() }
         if (requireSelectedChild() == null) return // needs a child; offers to add one
 
-        dateField = DateField(this, findViewById(R.id.dateLayout))
+        dateField = DateField(this, findViewById(R.id.dateLayout), title = getString(R.string.picker_quiz_date))
+        dateField.date = Date() // usually filled in on the day
         saveButton = findViewById(R.id.saveButton)
         buildQuestions(findViewById(R.id.questions))
         saveButton.setOnClickListener { saveScores() }

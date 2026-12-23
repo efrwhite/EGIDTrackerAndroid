@@ -1,51 +1,26 @@
 package com.elizabethwhitebaker.egidtracker
 
 import android.content.Intent
-import android.net.Uri
-import android.os.Bundle
-import android.widget.Button
-import androidx.appcompat.app.AppCompatActivity
-class MoreInfoActivity : AppCompatActivity() {
 
-    private lateinit var naspgHanButton: Button
-    private lateinit var aaaIButton: Button
-    private lateinit var apfeDButton: Button
-    private lateinit var chRichmondButton: Button
-    private lateinit var customButton: Button
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_moreinfo)
+/** Education: organizations with more information, and the user's own saved resources. */
+class MoreInfoActivity : EducationPageActivity() {
+    override val pageTitle = R.string.moreInfo
 
-        naspgHanButton = findViewById(R.id.NASPGHANbutton)
-        aaaIButton = findViewById(R.id.AAAIbutton)
-        apfeDButton = findViewById(R.id.APFEDbutton)
-        chRichmondButton = findViewById(R.id.chrichmondButton)
-        customButton = findViewById(R.id.customButton)
-
-        naspgHanButton.setOnClickListener {
-            openUrl("https://www.naspghan.org/")
+    override fun buildContent() {
+        paragraph(R.string.edu_more_info_intro)
+        val visit = getString(R.string.edu_visit_website)
+        listOf(
+            Triple(R.string.NASPGHANbutton, R.string.NASPGHANtext, "https://www.naspghan.org/"),
+            Triple(R.string.AAAIbutton, R.string.AAAItext, "https://www.aaaai.org/"),
+            Triple(R.string.APFEDbutton, R.string.APFEDtext, "https://apfed.org/"),
+            Triple(R.string.CHRICHMONDbutton, R.string.CHRICHMONDtext, "https://www.chrichmond.org/"),
+            Triple(R.string.CEGIRbutton, R.string.CEGIRtext, "https://www.rarediseasesnetwork.org/cegir"),
+        ).forEach { (name, description, url) ->
+            resource(getString(name), getString(description), visit) { openWebsite(url) }
         }
-
-        aaaIButton.setOnClickListener {
-            openUrl("https://www.aaaai.org/")
+        resource(getString(R.string.edu_your_resources), getString(R.string.customText),
+            getString(R.string.edu_open_your_resources)) {
+            startActivity(Intent(this, CustomResourcesActivity::class.java))
         }
-
-        apfeDButton.setOnClickListener {
-            openUrl("https://apfed.org/")
-        }
-
-        chRichmondButton.setOnClickListener {
-            openUrl("https://www.chrichmond.org/")
-        }
-
-        customButton.setOnClickListener {
-            val intent = Intent(this, CustomResourcesActivity::class.java)
-            startActivity(intent)
-        }
-    }
-    private fun openUrl(url: String) {
-        val intent = Intent(Intent.ACTION_VIEW)
-        intent.data = Uri.parse(url)
-        startActivity(intent)
     }
 }

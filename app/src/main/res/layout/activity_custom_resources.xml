@@ -1,89 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!-- The account's own saved links (CustomResourcesActivity), reached from Education > More Info -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/primaryBackground"
-    tools:context="SignUpActivity"
-    android:fillViewport="true"
-    android:fitsSystemWindows="true">
+    android:background="@color/lightBackground"
+    android:orientation="vertical"
+    tools:context=".CustomResourcesActivity">
 
-    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
-        android:id="@+id/customResourcesLayout"
+    <include layout="@layout/view_page_header" />
+
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/primaryBackground"
-        tools:context=".CustomResourcesActivity">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-        <!-- Navigation Bar -->
-        <RelativeLayout
-            android:id="@+id/navBar"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
-            android:background="@color/primaryBackground"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="22dp">
 
-            <com.elizabethwhitebaker.egidtracker.BackButton
-                style="@style/Widget.EGIDTracker.BackButton"
-                android:layout_alignParentStart="true"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="4dp" />
+            <TextView
+                style="@style/Widget.EGIDTracker.PageLabel"
+                android:text="@string/saved_links" />
 
-            <!-- Page Title -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_centerInParent="true"
-                android:fontFamily="@font/lato_medium"
-                android:text="@string/custom_resources"
-                android:textColor="@color/primary"
-                android:textSize="20sp" />
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/lato_regular"
+                android:text="@string/resources_hint"
+                android:textColor="@color/mutedPurple"
+                android:textSize="14sp" />
 
-        </RelativeLayout>
-
-        <!-- Add Button -->
-        <Button
-            android:id="@+id/addResourceButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="0dp"
-            android:layout_marginStart="0dp"
-            android:text="@string/add"
-            android:textSize="18sp"
-            android:textColor="@color/primary"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:focusable="true"
-            app:layout_constraintTop_toBottomOf="@id/navBar"
-            app:layout_constraintStart_toStartOf="parent" />
-
-        <!-- Custom Resources List -->
-        <ScrollView
-            android:id="@+id/resourceScrollView"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_marginTop="8dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/addResourceButton"
-            app:layout_constraintVertical_bias="0.0">
-
-            <TableLayout
-                android:id="@+id/resourceTableLayout"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-                <!-- Rows will be added programmatically -->
-            </TableLayout>
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/dashed_box"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="8dp"
+                android:paddingBottom="18dp">
 
-        </ScrollView>
+                <LinearLayout
+                    android:id="@+id/resourceRows"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</ScrollView>
+                <TextView
+                    android:id="@+id/resourcesEmpty"
+                    style="@style/Widget.EGIDTracker.EmptyText"
+                    android:layout_marginTop="36dp"
+                    android:text="@string/no_resources" />
+
+                <Button
+                    android:id="@+id/addResourceButton"
+                    style="@style/Widget.EGIDTracker.SmallAccentButton"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/add_resource" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

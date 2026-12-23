@@ -11,6 +11,7 @@ import com.google.android.material.textfield.TextInputLayout
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
 import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 
 /** Report an accidental exposure for the selected child, and see past ones (newest first). */
@@ -37,7 +38,8 @@ class AccidentalExposureActivity : AppCompatActivity() {
         setupPageHeader(R.string.accidental_exposure_title)
         if (requireSelectedChild() == null) return // needs a child; offers to add one
 
-        dateField = DateField(this, findViewById(R.id.dateLayout), EXPOSURE_DATE_PATTERN)
+        dateField = DateField(this, findViewById(R.id.dateLayout), EXPOSURE_DATE_PATTERN, title = getString(R.string.picker_exposure_date))
+        dateField.date = Date() // usually reported the same day
         itemLayout = findViewById(R.id.itemLayout)
         itemName = findViewById(R.id.exposedItemTextField)
         notesField = findViewById(R.id.descriptionTextField)
@@ -68,7 +70,7 @@ class AccidentalExposureActivity : AppCompatActivity() {
             onSaved = { queued ->
                 addButton.isEnabled = true
                 toastSaved("Exposure added", queued)
-                dateField.date = null
+                dateField.date = Date()
                 itemName.text = null
                 notesField.text = null
                 itemLayout.error = null

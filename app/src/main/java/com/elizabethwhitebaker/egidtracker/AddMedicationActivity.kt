@@ -49,9 +49,9 @@ class AddMedicationActivity : AppCompatActivity() {
         notes = findViewById(R.id.medNotesField)
         discontinue = findViewById(R.id.discontinueSwitch)
         saveButton = findViewById(R.id.medSaveButton)
-        startDate = DateField(this, findViewById(R.id.startDateLayout), MedicationsActivity.MED_DATE_PATTERN)
+        startDate = DateField(this, findViewById(R.id.startDateLayout), MedicationsActivity.MED_DATE_PATTERN, title = getString(R.string.picker_start_date))
         // The end date may be planned ahead; MedicationsActivity discontinues it once it passes
-        endDate = DateField(this, findViewById(R.id.endDateLayout), MedicationsActivity.MED_DATE_PATTERN, allowFuture = true)
+        endDate = DateField(this, findViewById(R.id.endDateLayout), MedicationsActivity.MED_DATE_PATTERN, allowFuture = true, title = getString(R.string.picker_end_date))
 
         medName.doAfterTextChanged { medNameLayout.error = null }
         discontinue.setOnCheckedChangeListener { _, checked ->

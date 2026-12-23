@@ -1,11 +1,15 @@
 package com.elizabethwhitebaker.egidtracker
 
-import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
+/** Education: how EGIDs and EoE are diagnosed. */
+class DiagnosedActivity : EducationPageActivity() {
+    override val pageTitle = R.string.diagnosedEoE
 
-class DiagnosedActivity : AppCompatActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_diagnosed)
+    override fun buildContent() {
+        heading(R.string.edu_egids)
+        paragraph(R.string.howEoEDiagnosed2)
+        heading(R.string.edu_eoe)
+        paragraph(R.string.howEoEDiagnosed)
+        image(R.drawable.normalesophagus, R.string.normalesophagus)
+        image(R.drawable.eoesophagus, R.string.eoesophagus)
     }
 }

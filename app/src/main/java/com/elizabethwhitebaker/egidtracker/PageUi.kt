@@ -1,7 +1,6 @@
 package com.elizabethwhitebaker.egidtracker
 
 import android.app.Activity
-import android.app.DatePickerDialog
 import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
@@ -32,15 +31,17 @@ fun Activity.setupPageHeader(@StringRes title: Int, @StringRes action: Int? = nu
 }
 
 /**
- * A field that shows a date as MM/DD/YYYY and picks it from a calendar (typing is disabled).
- * Each screen keeps its own storage format: pass it as [storagePattern] and read/write the
- * stored string with [stored], so existing records keep working.
+ * A field that shows a date as MM/DD/YYYY and picks it with the month / day / year wheels of
+ * DateWheelSheet (typing is disabled). Each screen keeps its own storage format: pass it as
+ * [storagePattern] and read/write the stored string with [stored], so existing records keep
+ * working. [title] heads the picker.
  */
 class DateField(
     private val activity: Activity,
     private val layout: TextInputLayout,
     storagePattern: String = DISPLAY_PATTERN,
-    private val allowFuture: Boolean = false
+    private val allowFuture: Boolean = false,
+    private val title: String? = null
 ) {
     companion object {
         const val DISPLAY_PATTERN = "MM/dd/yyyy"
@@ -85,17 +86,13 @@ class DateField(
 
     fun pick() {
         if (!layout.isEnabled) return
-        val calendar = Calendar.getInstance().apply { date?.let { time = it } }
-        DatePickerDialog(activity, { _, year, month, day ->
-            val picked = Calendar.getInstance().apply {
-                set(year, month, day, 0, 0, 0)
-                set(Calendar.MILLISECOND, 0)
-            }.time
+        val now = Calendar.getInstance()
+        val earliest = (now.clone() as Calendar).apply { add(Calendar.YEAR, -100) }.time
+        // Future dates only where they make sense, e.g. a planned medication end date
+        val latest = if (allowFuture) (now.clone() as Calendar).apply { add(Calendar.YEAR, 10) }.time else now.time
+        DateWheelSheet.show(activity, title ?: activity.getString(R.string.choose_a_date), date, earliest, latest) { picked ->
             date = picked
             onPicked?.invoke(picked)
-        }, calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH), calendar.get(Calendar.DAY_OF_MONTH)).apply {
-            if (!allowFuture) datePicker.maxDate = System.currentTimeMillis()
-            show()
         }
     }
 

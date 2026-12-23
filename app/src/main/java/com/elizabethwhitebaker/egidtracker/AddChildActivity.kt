@@ -1,7 +1,6 @@
 package com.elizabethwhitebaker.egidtracker
 
 import android.Manifest
-import android.app.DatePickerDialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -28,9 +27,6 @@ import com.google.firebase.firestore.SetOptions
 import com.google.firebase.firestore.Source
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Locale
 
 /**
  * Adds a child, or edits one (pass [EXTRA_CHILD_ID]). It's also the last step of sign-up
@@ -45,7 +41,7 @@ class AddChildActivity : AppCompatActivity() {
 
     private lateinit var firstNameEditText: EditText
     private lateinit var lastNameEditText: EditText
-    private lateinit var birthDateInput: EditText
+    private lateinit var birthDate: DateField
     private lateinit var genderInput: AutoCompleteTextView
     private lateinit var dietInput: AutoCompleteTextView
     private lateinit var firstNameLayout: TextInputLayout
@@ -66,8 +62,6 @@ class AddChildActivity : AppCompatActivity() {
     private var dietReminderShown = false
     private val isFirstTimeUser by lazy { intent.getBooleanExtra(EXTRA_FIRST_TIME_USER, false) }
 
-    // Stored format, unchanged from earlier versions so existing birth dates still read correctly
-    private val birthDateFormat = SimpleDateFormat("M/d/yyyy", Locale.US)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -75,7 +69,6 @@ class AddChildActivity : AppCompatActivity() {
 
         firstNameEditText = findViewById(R.id.childFirstName)
         lastNameEditText = findViewById(R.id.childLastName)
-        birthDateInput = findViewById(R.id.childBirthDate)
         genderInput = findViewById(R.id.childGender)
         dietInput = findViewById(R.id.childDiet)
         firstNameLayout = findViewById(R.id.firstNameLayout)
@@ -117,8 +110,8 @@ class AddChildActivity : AppCompatActivity() {
         photoView.setOnClickListener { showImagePickDialog() }
         photoLink.setOnClickListener { showImagePickDialog() }
 
-        birthDateInput.setOnClickListener { showDatePickerDialog() }
-        birthDateLayout.setEndIconOnClickListener { showDatePickerDialog() }
+        // Stored in this format, unchanged from earlier versions, so existing birth dates still read
+        birthDate = DateField(this, birthDateLayout, "M/d/yyyy", title = getString(R.string.picker_birth_date))
 
         listOf(firstNameLayout, lastNameLayout, birthDateLayout).forEach { layout ->
             layout.editText?.doAfterTextChanged { layout.error = null }
@@ -181,7 +174,7 @@ class AddChildActivity : AppCompatActivity() {
                 }
                 firstNameEditText.setText(document.getString("firstName"))
                 lastNameEditText.setText(document.getString("lastName"))
-                birthDateInput.setText(document.getString("birthDate"))
+                birthDate.stored = document.getString("birthDate").orEmpty()
                 genderInput.setText(document.getString("gender"), false)
                 document.getString("diet")?.takeIf { it.isNotBlank() }?.let {
                     savedDiet = it
@@ -197,17 +190,15 @@ class AddChildActivity : AppCompatActivity() {
     private fun saveChild() {
         val firstName = firstNameEditText.text.toString().trim()
         val lastName = lastNameEditText.text.toString().trim()
-        val birthDate = birthDateInput.text.toString().trim()
-
         firstNameLayout.error = if (firstName.isEmpty()) getString(R.string.error_required) else null
         lastNameLayout.error = if (lastName.isEmpty()) getString(R.string.error_required) else null
-        birthDateLayout.error = if (birthDate.isEmpty()) getString(R.string.error_required) else null
-        if (firstName.isEmpty() || lastName.isEmpty() || birthDate.isEmpty()) return
+        val hasBirthDate = birthDate.requireDate()
+        if (firstName.isEmpty() || lastName.isEmpty() || !hasBirthDate) return
 
         val childMap = hashMapOf<String, Any?>(
             "firstName" to firstName,
             "lastName" to lastName,
-            "birthDate" to birthDate,
+            "birthDate" to birthDate.stored,
             "gender" to genderInput.text.toString().trim(),
             "diet" to dietInput.text.toString().trim(),
             "parentUserId" to firebaseAuth.currentUser?.uid
@@ -323,23 +314,6 @@ class AddChildActivity : AppCompatActivity() {
         // In edit mode the stored photo is cleared right away
         childId?.let { id ->
             Firebase.firestore.collection("Children").document(id).update("imageUrl", "")
-        }
-    }
-
-    /** --- Birth date --- */
-
-    private fun showDatePickerDialog() {
-        val calendar = Calendar.getInstance()
-        // Start the calendar at the current birth date, if there is one
-        runCatching { birthDateFormat.parse(birthDateInput.text.toString()) }.getOrNull()
-            ?.let { calendar.time = it }
-
-        DatePickerDialog(this, { _, year, month, day ->
-            val picked = Calendar.getInstance().apply { set(year, month, day) }
-            birthDateInput.setText(birthDateFormat.format(picked.time))
-        }, calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH), calendar.get(Calendar.DAY_OF_MONTH)).apply {
-            datePicker.maxDate = System.currentTimeMillis() // no future birth dates
-            show()
         }
     }
 }

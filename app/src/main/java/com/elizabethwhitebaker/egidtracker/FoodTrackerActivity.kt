@@ -38,7 +38,7 @@ class FoodTrackerActivity : AppCompatActivity() {
         rows = findViewById(R.id.foodRows)
         emptyView = findViewById(R.id.foodEmpty)
 
-        dateField = DateField(this, findViewById<TextInputLayout>(R.id.dateLayout), FOOD_DATE_PATTERN)
+        dateField = DateField(this, findViewById<TextInputLayout>(R.id.dateLayout), FOOD_DATE_PATTERN, title = getString(R.string.picker_show_day))
         dateField.date = Date()
         dateField.onPicked = { loadFoodEntries() }
 
